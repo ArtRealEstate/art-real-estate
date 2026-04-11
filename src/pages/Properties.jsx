@@ -30,7 +30,7 @@ export default function Properties(){
   useEffect(()=>{ fetchData() },[])
 
   async function fetchData(){
-    const res = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/properties")
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/properties`)
     const d = await res.json()
     setData(d)
   }

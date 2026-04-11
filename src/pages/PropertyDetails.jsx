@@ -23,7 +23,7 @@ export default function PropertyDetails(){
   },[])
 
   async function fetchProperty(){
-    const res = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/properties")
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/properties`)
     const data = await res.json()
     const found = data.find(p=>p._id === id)
     setProperty(found)

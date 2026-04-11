@@ -12,7 +12,7 @@ export default function Wishlist() {
   // ✅ FETCH WISHLIST IDS + CONVERT TO FULL DATA
   const fetchWishlist = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:5000/api/wishlist", {
+      const res = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/wishlist", {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -21,7 +21,7 @@ export default function Wishlist() {
       const ids = await res.json()
 
       // ✅ NEW FIX: fetch all properties
-      const propRes = await fetch("http://127.0.0.1:5000/api/properties")
+      const propRes = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/properties")
       const allProperties = await propRes.json()
 
       // ✅ MATCH IDS WITH FULL DATA
@@ -50,7 +50,7 @@ export default function Wishlist() {
     if (!id) return
 
     try {
-     await fetch(`http://127.0.0.1:5000/api/wishlist/${id}`, {
+     await fetch(`http://${import.meta.env.VITE_API_URL}:5000/api/wishlist/${id}`, {
   method: "DELETE",
   headers: {
     Authorization: `Bearer ${token}`

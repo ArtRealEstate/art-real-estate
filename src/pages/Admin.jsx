@@ -82,9 +82,9 @@ function Dashboard({ setActive }){
   useEffect(()=>{ fetchStats() },[])
 
   async function fetchStats(){
-    const p = await fetch("http://127.0.0.1:5000/api/properties").then(r=>r.json())
-    const u = await fetch("http://127.0.0.1:5000/api/users").then(r=>r.json())
-    const t = await fetch("http://127.0.0.1:5000/api/testimonials").then(r=>r.json())
+    const p = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/properties").then(r=>r.json())
+    const u = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/users").then(r=>r.json())
+    const t = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/testimonials").then(r=>r.json())
 
     setStats({
       properties:p.length,
@@ -129,7 +129,7 @@ function PropertiesSection({ onEdit }){
   useEffect(()=>{ fetchData() },[])
 
   async function fetchData(){
-    const res = await fetch("http://127.0.0.1:5000/api/properties")
+    const res = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/properties")
     const data = await res.json()
     setProperties(data)
   }
@@ -138,7 +138,7 @@ function PropertiesSection({ onEdit }){
     if(!window.confirm("Delete this property?")) return
 
     try{
-      const res = await fetch(`http://127.0.0.1:5000/api/properties/${id}`,{
+      const res = await fetch(`http://${import.meta.env.VITE_API_URL}:5000/api/properties/${id}`,{
         method:"DELETE",
         headers:{ Authorization:`Bearer ${token}` }
       })
@@ -301,7 +301,7 @@ function AddProperty({ editData, setEditData, setActive }){
       let res
 
       if(editData){
-        res = await fetch(`http://127.0.0.1:5000/api/properties/${editData._id}`,{
+        res = await fetch(`http://${import.meta.env.VITE_API_URL}:5000/api/properties/${editData._id}`,{
           method:"PUT",
           headers:{ Authorization:`Bearer ${token}` },
           body:fd
@@ -313,7 +313,7 @@ function AddProperty({ editData, setEditData, setActive }){
         }
         
 
-        res = await fetch("http://127.0.0.1:5000/api/properties",{
+        res = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/properties",{
           method:"POST",
           headers:{ Authorization:`Bearer ${token}` },
           body:fd
@@ -484,7 +484,7 @@ function UsersSection(){
   useEffect(()=>{ fetchUsers() },[])
 
   async function fetchUsers(){
-    const res = await fetch("http://127.0.0.1:5000/api/users")
+    const res = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/users")
     const data = await res.json()
     setUsers(data)
   }
@@ -496,7 +496,7 @@ function UsersSection(){
     }
 
     try{
-      const res = await fetch("http://127.0.0.1:5000/api/users",{
+      const res = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/users",{
         method:"POST",
         headers:{
           "Content-Type":"application/json",
@@ -526,7 +526,7 @@ function UsersSection(){
     if(!noteInput || !noteInput.trim()) return
 
     try{
-      const res = await fetch(`http://127.0.0.1:5000/api/users/${userId}/notes`,{
+      const res = await fetch(`http://${import.meta.env.VITE_API_URL}:5000/api/users/${userId}/notes`,{
         method:"POST",
         headers:{
           "Content-Type":"application/json",
@@ -554,7 +554,7 @@ function UsersSection(){
 
   async function deleteNote(userId,noteId){
     try{
-      const res = await fetch(`http://127.0.0.1:5000/api/users/${userId}/notes/${noteId}`,{
+      const res = await fetch(`http://${import.meta.env.VITE_API_URL}:5000/api/users/${userId}/notes/${noteId}`,{
         method:"DELETE",
         headers:{ Authorization:`Bearer ${token}` }
       })
@@ -688,13 +688,13 @@ function TestimonialsSection(){
   useEffect(()=>{ load() },[])
 
   async function load(){
-    const res = await fetch("http://127.0.0.1:5000/api/testimonials")
+    const res = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/testimonials")
     const d = await res.json()
     setData(d)
   }
 
   async function remove(id){
-    const res = await fetch(`http://127.0.0.1:5000/api/testimonials/${id}`,{
+    const res = await fetch(`http://${import.meta.env.VITE_API_URL}:5000/api/testimonials/${id}`,{
       method:"DELETE",
       headers:{ Authorization:`Bearer ${token}` }
     })

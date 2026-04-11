@@ -30,7 +30,7 @@ export function AuthProvider({ children }) {
   // ✅ GET wishlist
   async function loadWishlist() {
     try {
-      const res = await fetch("http://127.0.0.1:5000/api/wishlist", {
+      const res = await fetch("http://${import.meta.env.VITE_API_URL}:5000/api/wishlist", {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -85,7 +85,7 @@ export function AuthProvider({ children }) {
 
     try {
       // ✅ FIXED API CALL
-      await fetch(`http://127.0.0.1:5000/api/wishlist/${id}`, {
+      await fetch(`http://${import.meta.env.VITE_API_URL}:5000/api/wishlist/${id}`, {
         method: isAlreadyInWishlist ? "DELETE" : "POST",
         headers: {
           "Content-Type": "application/json",

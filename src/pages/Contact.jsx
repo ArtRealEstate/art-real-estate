@@ -39,7 +39,7 @@ export default function Contact() {
 
   const fetchTestimonials = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/testimonials")
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/testimonials`)
       const data = await res.json()
       setTestimonials(data)
     } catch {
@@ -60,7 +60,7 @@ export default function Contact() {
     setLoading(true)
 
     try {
-      const res = await fetch("http://localhost:5000/api/contact", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form)
@@ -84,7 +84,7 @@ export default function Contact() {
   const handleTestimonial = async (e) => {
     e.preventDefault()
 
-    const res = await fetch("http://localhost:5000/api/testimonials", {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/testimonials`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(testimonialForm)

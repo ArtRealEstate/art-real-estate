@@ -23,7 +23,7 @@ function PropertyCard({ property }) {
 
     try {
       const res = await fetch(
-        `http://localhost:5000/api/wishlist/toggle/${property._id || property.id}`,
+        `${import.meta.env.VITE_API_URL}/api/wishlist/toggle/${property._id || property.id}`,
         {
           method: "POST",
           headers: {
